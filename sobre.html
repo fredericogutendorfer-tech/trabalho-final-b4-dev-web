@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A história de Frederico Gutendorfer.">
+    <title>Sobre mim | Frederico Gutendorfer</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <!-- defer: o script só roda depois que o HTML carregou -->
+    <script src="script.js" defer></script>
+    <link rel="icon" type="image/jpeg" href="ft_perfil.jpg">
+</head>
+<body>
+
+    <!-- CABEÇALHO: igual em todas as páginas -->
+    <header class="topo">
+        <nav class="navegacao">
+            <ul class="menu" id="menu">
+                <li><a href="index.html">Inicial</a></li>
+                <li><a href="curriculo.html">Currículo</a></li>
+                <li><a href="projetos.html">Projetos</a></li>
+                <li><a href="sobre.html" class="ativo">Sobre mim</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+        <!-- barra preta inclinada -->
+        <div class="barra"></div>
+    </header>
+
+    <main>
+        <section>
+            <h1>Sobre mim</h1>
+        </section>
+
+        <section class="sobre">
+            <div>
+                <h2>Quem eu sou</h2>
+                <p>Sou estagiário de desenvolvimento SAP, com <span id="tempoEstagio">alguns meses</span> de experiência em ABAP e integrações SAP PI/PO.</p>
+                <p>No dia a dia, desenvolvo e mantenho reports ALV, classes, function modules e BAPIs, e construo interfaces entre sistemas no SAP PI/PO.</p>
+                <p>Estou no 2º semestre de Engenharia de Software na UniFil e sigo fazendo treinamentos em ABAP for HANA, SAP PI/PO, SAP Cloud Integration e GRC NF-e.</p>
+                <p>Quero crescer na área SAP em uma grande empresa, aprofundando o que sei de ABAP e integrações.</p>
+            </div>
+            <img class="foto" src="ft_perfil.jpg" alt="Foto de Frederico Gutendorfer">
+        </section>
+
+        <section>
+            <h2>Cruz de Valor Caio Viana Martins</h2>
+            <p>Em abril de 2023, recebi da União dos Escoteiros do Brasil a Cruz de Valor Caio Viana Martins, uma condecoração por ato de bravura. O motivo foi o resgate de um colega que estava se afogando no mar.</p>
+            <p>A condecoração leva o nome de Caio Viana Martins, escoteiro mineiro que se tornou símbolo do escotismo brasileiro. Em 1938, mesmo ferido em um acidente de trem, ele deixou a maca para quem precisava mais e seguiu andando. Caio morreu por causa dos ferimentos, e seu exemplo é lembrado pelos escoteiros até hoje.</p>
+            <p>Receber uma homenagem com esse nome é uma honra e uma responsabilidade. Naquele dia no mar, aprendi na prática que ajudar alguém exige coragem, mas também calma para pensar antes de agir.</p>
+            <p>Levo esse aprendizado para a vida profissional. Quando aparece um problema difícil, procuro manter a calma sob pressão, assumir a minha responsabilidade e cuidar da equipe que está comigo.</p>
+        </section>
+
+        <section>
+            <h2>Mais sobre mim</h2>
+            <!-- details abre e fecha sozinho, sem JavaScript -->
+            <details>
+                <summary>Idiomas</summary>
+                <p>Português e inglês em nível intermediário.</p>
+            </details>
+            <details>
+                <summary>Escotismo</summary>
+                <p>O movimento escoteiro faz parte da minha formação como pessoa. Foi nele que desenvolvi responsabilidade, disciplina e facilidade para trabalhar em equipe.</p>
+                <p>A responsabilidade vem de saber que o grupo conta comigo: se eu assumo uma tarefa, preciso cumprir. A disciplina aparece na organização, no respeito aos combinados e em continuar mesmo quando a atividade é difícil.</p>
+                <p>No trabalho em equipe, aprendi a ouvir, dividir as tarefas e ajudar quem está com dificuldade. Também aprendi a pedir ajuda quando preciso.</p>
+                <p>Uso isso no estágio e na faculdade: cumprir o que foi combinado, manter a organização e resolver os problemas junto com o time.</p>
+            </details>
+            <details>
+                <summary>TechFil 2026</summary>
+                <p>Participei da abertura da Semana Tecnológica da UniFil, que teve a inteligência artificial como tema. <a href="https://www.linkedin.com/in/fredericogutendorfer" target="_blank" rel="noopener">Publiquei sobre o evento no LinkedIn</a>.</p>
+            </details>
+        </section>
+    </main>
+
+    <!-- RODAPÉ: igual em todas as páginas -->
+    <footer class="rodape">
+        <p>&copy; <span id="ano">2026</span> Frederico Gutendorfer</p>
+        <ul class="redes">
+            <li><a href="https://www.linkedin.com/in/fredericogutendorfer" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/fredericogutendorfer-tech" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:fredericogutendorfer@gmail.com">Gmail</a></li>
+        </ul>
+    </footer>
+
+</body>
+</html>

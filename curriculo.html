@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Experiência, formação, certificações e competências.">
+    <title>Currículo | Frederico Gutendorfer</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <!-- defer: o script só roda depois que o HTML carregou -->
+    <script src="script.js" defer></script>
+    <link rel="icon" type="image/jpeg" href="ft_perfil.jpg">
+</head>
+<body>
+
+    <!-- CABEÇALHO: igual em todas as páginas -->
+    <header class="topo">
+        <nav class="navegacao">
+            <ul class="menu" id="menu">
+                <li><a href="index.html">Inicial</a></li>
+                <li><a href="curriculo.html" class="ativo">Currículo</a></li>
+                <li><a href="projetos.html">Projetos</a></li>
+                <li><a href="sobre.html">Sobre mim</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+        <!-- barra preta inclinada -->
+        <div class="barra"></div>
+    </header>
+
+    <main>
+        <section>
+            <h1>Currículo</h1>
+            <p>O mesmo perfil que está no meu <a href="https://www.linkedin.com/in/fredericogutendorfer" target="_blank" rel="noopener">LinkedIn</a>.</p>
+        </section>
+
+        <section>
+            <h2>Experiência</h2>
+            <article>
+                <p>Janeiro de 2026 até hoje (<span id="tempoEstagio"></span>)</p>
+                <div>
+                    <h3>Estagiário de Desenvolvimento SAP ABAP / PI</h3>
+                    <p>Londrina, Paraná</p>
+                    <ul>
+                        <li>Desenvolvimento e manutenção de reports ALV, classes e function modules, com uso de BAPIs e CALL FUNCTION.</li>
+                        <li>Desenvolvimento de interfaces no SAP PI/PO: Proxy, SOAP, RFC, REST e JDBC.</li>
+                        <li>Criação de Java Mappings para tratamento de mensagens nas interfaces.</li>
+                        <li>Interface para verificação de autorização de notas fiscais na SEFAZ (GRC NF-e).</li>
+                        <li>Manutenção e melhorias em programas existentes, conforme demandas das áreas de negócio.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section>
+            <h2>Formação</h2>
+            <article>
+                <p>Fevereiro de 2026 a novembro de 2030</p>
+                <div>
+                    <h3>Bacharelado em Engenharia de Software</h3>
+                    <p>UniFil - Centro Universitário Filadélfia</p>
+                </div>
+            </article>
+             
+            <article>
+                <p>Janeiro de 2023 a dezembro de 2025</p>
+                <div>
+                    <h3>Ensino Médio</h3>
+                    <p>Colégio Newton Guimarães</p>
+                </div>
+            </article>
+        </section>
+
+        <section>
+            <h2>Certificações</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Curso</th>
+                        <th>Instituição</th>
+                        <th>Carga horária</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ABAP for HANA</td>
+                        <td>Moovi</td>
+                        <td>24 horas</td>
+                    </tr>
+                    <tr>
+                        <td>SAP PI/PO</td>
+                        <td>Moovi</td>
+                        <td>25 horas</td>
+                    </tr>
+                    <tr>
+                        <td>SAP Cloud Integration</td>
+                        <td>Moovi</td>
+                        <td>15 horas</td>
+                    </tr>
+                    <tr>
+                        <td>GRC NF-e</td>
+                        <td>Moovi</td>
+                        <td>6 horas</td>
+                    </tr>
+                    <tr>
+                        <td>Inglês - Intermediário 2</td>
+                        <td>SESC Londrina</td>
+                        <td>60 horas</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Competências</h2>
+            <!-- o JavaScript cria os <li> aqui dentro -->
+            <ul class="competencias" id="listaCompetencias"></ul>
+        </section>
+    </main>
+
+    <!-- RODAPÉ: igual em todas as páginas -->
+    <footer class="rodape">
+        <p>&copy; <span id="ano">2026</span> Frederico Gutendorfer</p>
+        <ul class="redes">
+            <li><a href="https://www.linkedin.com/in/fredericogutendorfer" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/fredericogutendorfer-tech" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:fredericogutendorfer@gmail.com">Gmail</a></li>
+        </ul>
+    </footer>
+
+</body>
+</html>

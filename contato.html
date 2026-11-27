@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fale com Frederico Gutendorfer.">
+    <title>Contato | Frederico Gutendorfer</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <!-- defer: o script só roda depois que o HTML carregou -->
+    <script src="script.js" defer></script>
+    <link rel="icon" type="image/jpeg" href="ft_perfil.jpg">
+</head>
+<body>
+
+    <!-- CABEÇALHO: igual em todas as páginas -->
+    <header class="topo">
+        <nav class="navegacao">
+            <ul class="menu" id="menu">
+                <li><a href="index.html">Inicial</a></li>
+                <li><a href="curriculo.html">Currículo</a></li>
+                <li><a href="projetos.html">Projetos</a></li>
+                <li><a href="sobre.html">Sobre mim</a></li>
+                <li><a href="contato.html" class="ativo">Contato</a></li>
+            </ul>
+        </nav>
+        <!-- barra preta inclinada -->
+        <div class="barra"></div>
+    </header>
+
+    <main>
+        <section>
+            <h1>Vamos desenvolver o seu projeto?</h1>
+            <p>Precisa de um site, sistema, aplicativo ou solução em SAP? Conte sua ideia no formulário e eu entro em contato pelo WhatsApp ou por e-mail.
+                O e-mail e a senha que você cadastrar abaixo vão ser o seu acesso ao sistema que eu construir para você.</p>
+            <p>Se preferir, me chame no <a href="https://www.linkedin.com/in/fredericogutendorfer" target="_blank" rel="noopener">LinkedIn</a>.</p>
+        </section>
+
+        <section>
+            <form class="formulario" id="formulario" method="post">
+                <fieldset>
+                    <legend>Seus dados</legend>
+                    <div class="campos">
+                        <div class="campo">
+                            <label for="nome">Nome</label>
+                            <input type="text" id="nome" name="nome" required minlength="3" maxlength="80" placeholder="Seu nome completo">
+                        </div>
+                        <div class="campo">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required placeholder="nome@exemplo.com">
+                        </div>
+                        <div class="campo">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone" required minlength="10" maxlength="20" title="Use só números, com o DDD" placeholder="(43) 99999-9999">
+                        </div>
+                        <div class="campo">
+                            <label for="senha">Senha</label>
+                            <input type="password" id="senha" name="senha" required minlength="6" placeholder="Mínimo de 6 caracteres">
+                        </div>
+                        <div class="campo">
+                            <label for="nascimento">Data de nascimento</label>
+                            <input type="date" id="nascimento" name="nascimento" required>
+                        </div>
+                        <div class="campo">
+                            <label for="curso">Curso (sua formação)</label>
+                            <select id="curso" name="curso" required>
+                                <option value="">Escolha um curso</option>
+                                <option>Engenharia de Software</option>
+                                <option>Ciência da Computação</option>
+                                <option>Análise e Desenvolvimento de Sistemas</option>
+                                <option>Sistemas de Informação</option>
+                                <option>Administração</option>
+                                <option>Outro</option>
+                                <option>Não tenho</option>
+                            </select>
+                        </div>
+                        <!-- só aparece se escolher "Outro" no curso -->
+                        <div class="campo" id="campoOutroCurso" hidden>
+                            <label for="outroCurso">Qual é a sua formação?</label>
+                            <input type="text" id="outroCurso" name="outroCurso" maxlength="80" placeholder="Digite sua formação">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Sexo</legend>
+                    <div class="opcoes">
+                        <label><input type="radio" name="sexo" value="Feminino" required> Feminino</label>
+                        <label><input type="radio" name="sexo" value="Masculino"> Masculino</label>
+                        <label><input type="radio" name="sexo" value="Outro"> Outro</label>
+                        <label><input type="radio" name="sexo" value="Prefiro não informar"> Prefiro não informar</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Interesses</legend>
+                    <p>O que você quer desenvolver?</p>
+                    <div class="opcoes">
+                        <label><input type="checkbox" name="interesses" value="Site"> Site</label>
+                        <label><input type="checkbox" name="interesses" value="Sistema web"> Sistema web</label>
+                        <label><input type="checkbox" name="interesses" value="Aplicativo"> Aplicativo</label>
+                        <label><input type="checkbox" name="interesses" value="Programa ABAP"> Programa ABAP</label>
+                        <label><input type="checkbox" name="interesses" value="Integração SAP"> Integração SAP</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Seu projeto</legend>
+                    <div class="campo">
+                        <label for="comentarios">Comentários: conte sua ideia</label>
+                        <textarea id="comentarios" name="comentarios" rows="5" maxlength="300" required placeholder="Ex.: preciso de um site para a minha loja"></textarea>
+                        <small id="contador">0 de 300 caracteres</small>
+                    </div>
+                    <div class="campo">
+                        <label for="fotoEnviada">Upload de foto (logo, desenho ou referência)</label>
+                        <input type="file" id="fotoEnviada" name="foto" accept="image/*">
+                        <img class="previa" id="previa" alt="Prévia da foto escolhida" hidden>
+                    </div>
+                </fieldset>
+
+                <div>
+                    <button class="botao" type="submit">Pedir orçamento</button>
+                    <button class="botao botao-escuro" type="reset">Limpar</button>
+                </div>
+                <small>Trabalho de faculdade: a senha não é enviada nem guardada. Não use uma senha real.</small>
+            </form>
+
+            <!-- só aparece depois que a pessoa envia -->
+            <div class="resultado" id="resultado" hidden>
+                <h2 id="mensagemNome">Obrigado!</h2>
+                <p id="mensagemCurso"></p>
+                <p id="mensagemInteresses"></p>
+                <p>Muito obrigado pelo seu interesse! entre em contato através do whatsapp.</p>
+                <a class="botao" id="linkEmail" href="mailto:fredericogutendorfer@gmail.com">Abrir e-mail</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ: igual em todas as páginas -->
+    <footer class="rodape">
+        <p>&copy; <span id="ano">2026</span> Frederico Gutendorfer</p>
+        <ul class="redes">
+            <li><a href="https://www.linkedin.com/in/fredericogutendorfer" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/fredericogutendorfer-tech" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:fredericogutendorfer@gmail.com">Gmail</a></li>
+        </ul>
+    </footer>
+
+</body>
+</html>
