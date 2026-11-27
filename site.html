@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 
-<!-- HEAD: igual ao do index.html (lá cada linha está explicada), só muda o title e a description -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,13 +8,10 @@
     <title>Sites | Frederico Gutendorfer</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="style.css">
-    <!-- defer: o script só roda depois que o HTML carregou -->
     <script src="script.js" defer></script>
     <link rel="icon" type="image/jpeg" href="ft_perfil.jpg">
 </head>
 <body>
-    <!-- CABEÇALHO: igual em todas as páginas -->
-    <!-- aqui o class="ativo" fica no Sites, porque é a página aberta -->
     <header class="topo">
         <nav class="navegacao">
             <ul class="menu">
@@ -27,35 +23,24 @@
                 <li><a href="contato.html">Contato</a></li>
             </ul>
         </nav>
-        <!-- barra preta inclinada -->
         <div class="barra"></div>
     </header>
 
-
     <main>
-        <!-- TÍTULO DA PÁGINA -->
         <section>
             <h1>Quer entender como eu fiz esse site?</h1>
             <p>Esse portfólio foi o trabalho final da matéria de Desenvolvimento Web na UniFil. Usei só HTML, CSS e JavaScript, sem nenhum framework. Aqui eu mostro o que cada parte faz e como coloquei o site no ar.</p>
         </section>
 
-        <!-- IFRAME: vídeo de Git que estava nos materiais da aula -->
         <section>
             <h2>Git e GitHub</h2>
-            <!-- code deixa o texto com letra de programação (todas as letras com a mesma largura) -->
             <p>Usei o Git para guardar as versões do código (com <code>git add</code>, <code>git commit</code> e <code>git push</code>) e mandar tudo para o GitHub. Aprendi com esse vídeo, que estava nos materiais da aula:</p>
-            <!-- o iframe mostra uma página de outro site dentro da minha -->
-            <!-- no YouTube o link precisa ser o /embed/ + o código do vídeo, o link normal de assistir não funciona no iframe -->
-            <!-- referrerpolicy: o YouTube precisa saber de qual site o vídeo foi aberto, senão dá Erro 153 -->
-            <!-- title descreve o iframe para o leitor de tela; allowfullscreen libera o botão de tela cheia -->
+            <!-- referrerpolicy: sem ele o YouTube dá Erro 153 -->
             <iframe class="midia" src="https://www.youtube.com/embed/UBAX-13g8OM" title="Como usar Git e GitHub na prática" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </section>
 
-        <!-- AS TRÊS LINGUAGENS -->
-        <!-- a classe listNotOrder deixa o texto maior e a bolinha da lista maior (ver no style.css) -->
         <section class="listNotOrder">
             <h2>As três linguagens</h2>
-            <!-- dentro do ul só pode ter li, então o texto fica dentro do li -->
             <ul>
                 <li>
                     <h3>HTML: estrutura do site</h3>
@@ -75,43 +60,33 @@
             </ul>
         </section>
 
-        <!-- VÍDEO E ÁUDIO: arquivos que estão dentro da pasta do site -->
         <section>
             <h2>Vídeo e áudio no HTML</h2>
             <p>O iframe mostra um vídeo de outro site. Já as tags <code>video</code> e <code>audio</code> tocam arquivos que estão na própria pasta do site.</p>
 
             <h3>Vídeo</h3>
             <p>Um tour rápido pelas páginas do portfólio.</p>
-            <!-- controls mostra os botões, muted deixa sem som, poster é a imagem antes de dar play -->
-            <!-- loop faz o vídeo começar de novo quando acaba -->
             <video class="midia" controls muted loop poster="capa-video.png">
-                <!-- source diz qual arquivo tocar e o tipo dele (video/mp4) -->
                 <source src="video-site.mp4" type="video/mp4">
-                <!-- esse texto só aparece se o navegador for muito antigo e não tiver a tag video -->
                 Seu navegador não consegue mostrar vídeo.
             </video>
 
             <h3>Áudio</h3>
             <p>Uma vinheta curta.</p>
-            <!-- o audio só aparece na tela por causa do controls -->
             <audio controls>
-                <!-- audio/mpeg é o tipo do arquivo .mp3 -->
                 <source src="audio-vinheta.mp3" type="audio/mpeg">
                 Seu navegador não consegue tocar áudio.
             </audio>
         </section>
 
-        <!-- IFRAME: vídeo do GitHub Pages que estava nos materiais da aula -->
         <section>
             <h2>Como coloquei o site no ar</h2>
             <p>Com o código no GitHub, liguei o GitHub Pages, que deixa o site no ar de graça. Aprendi com esse vídeo, que também estava nos materiais da aula:</p>
-            <!-- mesmo jeito do iframe de cima, só muda o código do vídeo -->
             <iframe class="midia" src="https://www.youtube.com/embed/q3vsAtijvgA" title="Como colocar seu site no ar com o GitHub Pages" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             <p><a href="https://github.com/fredericogutendorfer-tech/trabalho-final-b4-dev-web" target="_blank" rel="noopener">Ver o código desse site no GitHub</a></p>
         </section>
     </main>
 
-    <!-- RODAPÉ: igual em todas as páginas (explicado no index.html) -->
     <footer class="rodape">
         <p>&copy; <span id="ano">2026</span> Frederico Gutendorfer</p>
         <ul class="redes">

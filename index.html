@@ -1,39 +1,22 @@
 <!DOCTYPE html>
-<!-- o DOCTYPE da primeira linha avisa o navegador que essa página é HTML5 (ele tem que ser a primeira coisa do arquivo) -->
-<!-- lang="pt-br" diz que o texto está em português (ajuda o leitor de tela e o tradutor) -->
 <html lang="pt-br">
 
-<!-- O HEAD não aparece na tela. Aqui ficam as configurações da página. -->
 <head>
-    <!-- UTF-8 faz os acentos (é, ç, ã) aparecerem certo -->
     <meta charset="UTF-8">
-    <!-- viewport: faz o site se ajustar à largura do celular, sem ficar miniatura -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- title é o nome que aparece na aba do navegador -->
     <title>Frederico Gutendorfer | Portfólio</title>
-    <!-- description é o resumo que o Google mostra embaixo do link -->
     <meta name="description" content="Portfólio de Frederico Gutendorfer, estagiário SAP ABAP e PI/PO.">
-    <!-- fonte Inter do Google Fonts (pesos 400 normal, 500 médio e 700 negrito) -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
-    <!-- o meu CSS, o mesmo arquivo para todas as páginas -->
     <link rel="stylesheet" href="style.css">
-    <!-- defer: o script só roda depois que o HTML carregou -->
     <script src="script.js" defer></script>
-    <!-- ícone que aparece na aba do navegador (uso a minha foto) -->
     <link rel="icon" type="image/jpeg" href="ft_perfil.jpg">
 </head>
 
-<!-- O BODY é tudo o que aparece na tela -->
 <body>
 
-    <!-- CABEÇALHO: igual em todas as páginas -->
-    <!-- header é a tag semântica de cabeçalho -->
     <header class="topo">
-        <!-- nav é a tag semântica de menu de navegação -->
         <nav class="navegacao">
-            <!-- o menu é uma lista (ul) de links; o CSS deixa ela deitada e sem bolinha -->
             <ul class="menu">
-                <!-- class="ativo" marca a página que está aberta (o CSS coloca um risco vermelho embaixo) -->
                 <li><a href="index.html" class="ativo">Inicial</a></li>
                 <li><a href="curriculo.html">Currículo</a></li>
                 <li><a href="projetos.html">Projetos</a></li>
@@ -42,36 +25,23 @@
                 <li><a href="contato.html">Contato</a></li>
             </ul>
         </nav>
-        <!-- barra preta inclinada (é uma div vazia, o formato vem todo do CSS) -->
         <div class="barra"></div>
     </header>
 
-    <!-- main é o conteúdo principal da página (só pode ter um por página) -->
     <main>
-        <!-- PRIMEIRA TELA: nome na esquerda e foto na direita -->
-        <!-- section separa a página em partes, cada uma com seu assunto -->
         <section class="inicio">
-            <!-- essa div junta o texto para o flexbox tratar ele como um bloco só -->
             <div class="texto-inicio">
-                <!-- h1 é o título mais importante da página, uso só um -->
                 <h1>Frederico Gutendorfer</h1>
                 <p>Estagiário SAP ABAP e PI/PO e estudante de Engenharia de Software na UniFil.</p>
-                <!-- target="_blank" abre em outra aba; rel="noopener" é segurança para a outra aba não mexer na minha -->
                 <a class="botao" href="https://www.linkedin.com/in/fredericogutendorfer" target="_blank" rel="noopener">Ver meu LinkedIn</a>
-                <!-- esse link tem duas classes: botao (formato) e botao-escuro (cor preta) -->
                 <a class="botao botao-escuro" href="contato.html">Pedir orçamento</a>
             </div>
-            <!-- alt é o texto que aparece se a imagem não carregar e que o leitor de tela lê -->
             <img class="foto" src="ft_perfil.jpg" alt="Foto de Frederico Gutendorfer">
         </section>
 
-
-        <!-- O QUE EU FAÇO: três cartões lado a lado (grid no CSS) -->
         <section>
-            <!-- h2 é o título de cada parte da página -->
             <h2>O que eu faço</h2>
             <div class="cartoes">
-                <!-- article é um conteúdo que faz sentido sozinho, por isso uso em cada cartão -->
                 <article class="cartao">
                     <h3>ABAP</h3>
                     <p>Reports ALV, classes, function modules, BAPIs e Smartforms.</p>
@@ -87,24 +57,19 @@
             </div>
         </section>
 
-        <!-- EXPERIÊNCIA E FORMAÇÃO -->
         <section>
             <h2>Onde estou hoje</h2>
-            <!-- strong deixa em negrito e diz que o texto é importante -->
-            <!-- o id="tempoEstagio" é para o JavaScript achar esse texto e trocar "alguns meses" pelo número certo -->
             <p>Sou <strong>Estagiário de Desenvolvimento SAP ABAP / PI</strong> desde janeiro de 2026, em Londrina. Já são <strong id="tempoEstagio">alguns meses</strong> de estágio.</p>
             <p>Também curso Engenharia de Software na UniFil.</p>
             <p><a href="curriculo.html">Ver o currículo completo</a></p>
         </section>
 
-        <!-- FORA DO TRABALHO -->
         <section>
             <h2>Fora do trabalho</h2>
             <p>Sou escoteiro. Recebi a Cruz de Valor Caio Viana Martins por resgatar um colega que estava se afogando no mar.</p>
             <p><a href="sobre.html">Conhecer minha história</a></p>
         </section>
 
-        <!-- CHAMADA FINAL -->
         <section>
             <h2>Também faço sistemas e aplicativos</h2>
             <p>Sites, aplicativos para Windows e Android e telas em SAPUI5.</p>
@@ -112,16 +77,11 @@
         </section>
     </main>
 
-    <!-- RODAPÉ: igual em todas as páginas -->
-    <!-- footer é a tag semântica de rodapé -->
     <footer class="rodape">
-        <!-- &copy; vira o símbolo ©; o JavaScript troca o 2026 pelo ano atual usando o id="ano" -->
         <p>&copy; <span id="ano">2026</span> Frederico Gutendorfer</p>
-        <!-- links das redes, também numa lista deitada pelo CSS -->
         <ul class="redes">
             <li><a href="https://www.linkedin.com/in/fredericogutendorfer" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="https://github.com/fredericogutendorfer-tech" target="_blank" rel="noopener">GitHub</a></li>
-            <!-- mailto: abre o programa de e-mail já com o meu endereço -->
             <li><a href="mailto:fredericogutendorfer@gmail.com">Gmail</a></li>
         </ul>
     </footer>

@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 
-<!-- HEAD: igual ao do index.html (lá cada linha está explicada), só muda o title e a description -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,14 +8,11 @@
     <title>Projetos | Frederico Gutendorfer</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="style.css">
-    <!-- defer: o script só roda depois que o HTML carregou -->
     <script src="script.js" defer></script>
     <link rel="icon" type="image/jpeg" href="ft_perfil.jpg">
 </head>
 <body>
 
-    <!-- CABEÇALHO: igual em todas as páginas -->
-    <!-- aqui o class="ativo" fica no Projetos, porque é a página aberta -->
     <header class="topo">
         <nav class="navegacao">
             <ul class="menu">
@@ -28,32 +24,24 @@
                 <li><a href="contato.html">Contato</a></li>
             </ul>
         </nav>
-        <!-- barra preta inclinada -->
         <div class="barra"></div>
     </header>
 
     <main>
-        <!-- TÍTULO DA PÁGINA -->
         <section>
             <h1>Projetos</h1>
             <p>O que desenvolvo por conta própria, além do estágio.</p>
         </section>
 
-        <!-- FILTRO + CARTÕES DOS PROJETOS -->
         <section>
             <!-- o data-tipo liga o botão com os projetos -->
-            <!-- data-qualquercoisa é um atributo que eu invento para guardar uma informação; o JavaScript lê ele com .dataset -->
-            <!-- quando clico num botão, o script esconde os cartões que têm o data-tipo diferente do botão -->
             <div class="filtros">
-                <!-- "escolhido" marca o botão que está selecionado (começa no Todos) -->
                 <button class="botao filtro escolhido" data-tipo="todos">Todos</button>
                 <button class="botao filtro" data-tipo="sap">SAP</button>
                 <button class="botao filtro" data-tipo="site">Sites</button>
                 <button class="botao filtro" data-tipo="app">Aplicativos</button>
             </div>
-            <!-- grade de cartões (grid no CSS, 3 colunas) -->
             <div class="cartoes">
-                <!-- cada cartão tem a classe "projeto" (para o JavaScript achar) e um data-tipo (sap, site ou app) -->
                 <article class="cartao projeto" data-tipo="sap">
                     <h3>Sistema de Ponto</h3>
                     <p>Telas em SAPUI5 para registro de ponto.</p>
@@ -85,7 +73,6 @@
         </section>
     </main>
 
-    <!-- RODAPÉ: igual em todas as páginas (explicado no index.html) -->
     <footer class="rodape">
         <p>&copy; <span id="ano">2026</span> Frederico Gutendorfer</p>
         <ul class="redes">

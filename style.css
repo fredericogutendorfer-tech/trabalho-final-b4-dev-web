@@ -1,135 +1,110 @@
-/*
-   style.css - o mesmo arquivo para todas as páginas do site.
-
-   Como ler uma regra de CSS:
-       seletor { propriedade: valor; }
-   - seletor sem nada (ex.: body, h1) = pega a TAG
-   - seletor com ponto (ex.: .menu)   = pega a CLASSE (class="menu" no HTML)
-   - dois seletores com espaço (ex.: .menu a) = pega os "a" que estão DENTRO de .menu
-   - :hover = quando o mouse passa em cima
-
-   Cores que eu uso:
-   #D9D9D9 = cinza do fundo | #1E1E1E = quase preto | #B00000 = vermelho escuro
-*/
-
-/* ===== PÁGINA INTEIRA ===== */
-/* o * pega TODOS os elementos da página */
 * {
-    box-sizing: border-box;  /* padding e borda entram na conta da largura */
+    box-sizing: border-box;
 }
 
 body {
-    margin: 0;                /* tira a margem branca que o navegador coloca sozinho */
+    margin: 0;
     background-color: #D9D9D9;
-    color: black;             /* cor do texto */
-    font-family: Inter, Arial, sans-serif;   /* se a Inter não carregar, usa Arial */
-    line-height: 1.6;         /* espaço entre as linhas do texto */
-    display: flex;            /* coloco o body em flexbox... */
-    flex-direction: column;   /* ...em coluna: header, main e footer um embaixo do outro */
-    min-height: 100vh;    /* o site ocupa pelo menos a tela toda */
+    color: black;
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 main {
-    max-width: 1100px;       /* em tela grande o texto não fica comprido demais */
-    min-height: 70vh;        /* não deixa o rodapé subir em página curta */
-    margin: 0 auto;          /* centraliza */
-    padding: 20px;           /* espaço por dentro, para o texto não colar na borda */
-    flex: 1;              /* o conteúdo cresce e empurra o rodapé para baixo */
+    max-width: 1100px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 20px;
+    flex: 1;
     width: 100%;
 }
 
-/* espaço embaixo de cada parte da página */
 section { margin-bottom: 60px; }
 
-/* rem é o tamanho em relação à fonte padrão (1rem = 16px, então 3rem = 48px) */
 h1 { font-size: 3rem; line-height: 1.2; }
-h2 { font-size: 1.8rem; border-bottom: 3px solid #1E1E1E; }   /* risco embaixo dos títulos */
+h2 { font-size: 1.8rem; border-bottom: 3px solid #1E1E1E; }
 h3 { margin-bottom: 5px; }
 
-/* links vermelhos, e pretos quando passa o mouse */
 a { color: #B00000; }
 a:hover { color: black; }
 
-/* ===== CABEÇALHO ===== */
 .topo {
-    position: sticky;        /* gruda no topo quando a página rola */
-    top: 0;                  /* gruda encostado no topo (0 de distância) */
-    z-index: 10;             /* fica na frente do resto */
-    background-color: #D9D9D9;   /* fundo para o texto de baixo não aparecer através do menu */
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #D9D9D9;
 }
 
 .navegacao { padding: 20px; }
 
 .menu {
-    display: flex;           /* um link do lado do outro */
-    justify-content: flex-end;   /* joga para a direita */
-    gap: 30px;               /* espaço entre os links */
+    display: flex;
+    justify-content: flex-end;
+    gap: 30px;
     margin: 0;
-    padding: 0;              /* a ul tem um espaço na esquerda por padrão, aqui eu tiro */
-    list-style: none;        /* tira as bolinhas */
+    padding: 0;
+    list-style: none;
 }
 
-/* text-decoration: none tira o sublinhado do link */
-.menu a { color: black; text-decoration: none; }
+.menu a { color: black; text-decoration: none; }   /* text-decoration: none tira o sublinhado do link */
 .menu a:hover { color: #B00000; }
-.menu .ativo { border-bottom: 2px solid red; }   /* página aberta */
+.menu .ativo { border-bottom: 2px solid red; }
 
-/* a barra inclinada: corto o retângulo com clip-path */
 .barra {
     height: 15px;
     background-color: #1E1E1E;
-    /* polygon recebe os cantos (x y): em cima na esquerda, em cima na direita,
-       na direita só até 40% da altura e embaixo na esquerda. Isso deixa a barra fina na direita. */
+    /* clip-path corta o retângulo e mostra só o que está dentro do polígono.
+       Cada par é um canto (x y), em porcentagem da largura e da altura:
+       0 0 = em cima na esquerda | 100% 0 = em cima na direita
+       100% 40% = na direita só desce até 40% da altura | 0 100% = embaixo na esquerda
+       Por isso a barra é grossa na esquerda e fina na direita (fica inclinada). */
     clip-path: polygon(0 0, 100% 0, 100% 40%, 0 100%);
 }
 
-/* ===== PRIMEIRA TELA ===== */
 .inicio {
-    display: flex;           /* texto e foto lado a lado */
-    justify-content: space-between;   /* texto na ponta esquerda, foto na ponta direita */
-    align-items: center;     /* texto no meio da altura da foto */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     gap: 40px;
-    min-height: 75vh;        /* vh = altura da tela, então 75vh = 3/4 da tela */
+    min-height: 75vh;
 }
 
-/* animation: nome da animação (lá embaixo no @keyframes) e quanto tempo ela dura */
 .texto-inicio { animation: entrar 1s; }
 .texto-inicio p { font-size: 1.2rem; }
 
 .foto {
     width: 300px;
     height: 300px;
-    object-fit: cover;       /* não deixa a foto esticar */
-    border: 6px solid red;   /* grossura, tipo da linha e cor */
-    border-radius: 50%;      /* deixa redonda */
+    object-fit: cover;
+    border: 6px solid red;
+    border-radius: 50%;
     animation: aparecer 1s;
 }
 
-/* ===== BOTÕES ===== */
-/* uso a mesma classe .botao em link (a) e em button, para ficarem iguais */
 .botao {
-    display: inline-block;   /* fica na mesma linha, mas aceita padding e margin certinho */
-    margin: 5px 5px 5px 0;   /* ordem: cima, direita, baixo, esquerda */
-    padding: 10px 25px;      /* 10px em cima e embaixo, 25px dos lados */
+    display: inline-block;
+    margin: 5px 5px 5px 0;
+    padding: 10px 25px;
     border: none;
-    border-radius: 20px;     /* cantos bem arredondados */
+    border-radius: 20px;
     background-color: #B00000;
     color: white;
-    font: inherit;           /* usa a mesma fonte do resto (o button tem fonte própria) */
-    text-decoration: none;
-    cursor: pointer;         /* mãozinha quando passa o mouse */
-    transition: 0.3s;        /* troca a cor devagar */
+    font: inherit;
+    text-decoration: none;   /* tira o sublinhado, porque o botão também é usado em link (a) */
+    cursor: pointer;
+    transition: 0.3s;
 }
 
 .botao:hover { background-color: black; color: white; }
-/* a segunda classe troca só a cor; o resto vem do .botao */
 .botao-escuro { background-color: #1E1E1E; }
 .botao-escuro:hover { background-color: #B00000; }
 
-/* ===== CARTÕES (grade de 3 colunas) ===== */
 .cartoes {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);   /* 3 colunas; 1fr = um pedaço igual do espaço */
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
@@ -137,22 +112,19 @@ a:hover { color: black; }
     padding: 20px;
     border-radius: 10px;
     background-color: white;
-    transition: 0.3s;        /* o movimento do hover fica suave */
+    transition: 0.3s;
 }
 
 .cartao h3 { margin-top: 0; }
-.cartao:hover { transform: translateY(-5px); }   /* sobe um pouquinho */
+.cartao:hover { transform: translateY(-5px); }
 
-/* ===== CURRÍCULO ===== */
-/* border-collapse junta as bordas das células numa linha só (senão fica borda dupla) */
 table { width: 100%; border-collapse: collapse; background-color: white; }
-th, td { padding: 10px; border: 1px solid gray; text-align: left; }   /* a vírgula aplica nos dois */
+th, td { padding: 10px; border: 1px solid gray; text-align: left; }
 th { background-color: #1E1E1E; color: white; }
 
-/* as competências viram "etiquetas" lado a lado */
 .competencias {
     display: flex;
-    flex-wrap: wrap;         /* quebra a linha quando não cabe */
+    flex-wrap: wrap;
     gap: 10px;
     padding: 0;
     list-style: none;
@@ -160,24 +132,20 @@ th { background-color: #1E1E1E; color: white; }
 
 .competencias li { padding: 5px 15px; border-radius: 15px; background-color: white; }
 
-/* ===== PROJETOS ===== */
 .filtros {
-    margin-bottom: 7%;       /* espaço entre os botões de filtro e os cartões */
+    margin-bottom: 7%;
 }
 
-/* .filtro.escolhido (sem espaço) = elemento que tem as DUAS classes ao mesmo tempo */
 .filtro.escolhido { background-color: #1E1E1E; }
 
-/* ===== SOBRE ===== */
-.sobre { display: flex; gap: 40px; align-items: center; }   /* texto e foto lado a lado */
+.sobre { display: flex; gap: 40px; align-items: center; }
 details { padding: 10px 0; }
-summary { font-weight: bold; cursor: pointer; }   /* título da caixa que abre e fecha */
+summary { font-weight: bold; cursor: pointer; }
 
-/* ===== FORMULÁRIO ===== */
-/* o formulário e o resumo depois do envio são caixas brancas no meio da tela */
+/*  FORMULÁRIO  */
 .formulario, .resultado {
     max-width: 650px;
-    margin: 20px auto;       /* centraliza */
+    margin: 20px auto;   /* auto nos lados centraliza a caixa */
     padding: 25px;
     border-radius: 15px;
     background-color: white;
@@ -189,33 +157,32 @@ legend { font-weight: bold; }
 /* campos em 2 colunas */
 .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 
-/* todos os tipos de campo iguais */
+/* todos os tipos de campo com o mesmo visual */
 .campo input, .campo select, .campo textarea {
-    display: block;          /* cada campo na sua linha, embaixo do label */
+    display: block;
     width: 100%;
     padding: 10px;
     border: 1px solid gray;
-    border-radius: 8px;      /* bordas arredondadas */
-    font: inherit;
+    border-radius: 8px;
+    font: inherit;   /* campo de formulário não usa a fonte da página sozinho */
 }
 
-/* efeito ao focar no campo */
 /* :focus = quando a pessoa clica no campo para digitar */
 .campo input:focus, .campo select:focus, .campo textarea:focus {
-    outline: none;           /* tira a borda azul padrão do navegador */
+    outline: none;   /* tira a borda azul padrão do navegador */
     border-color: #B00000;
-    box-shadow: 0 0 5px red;   /* brilho vermelho em volta: sem deslocar (0 0) e 5px de borrão */
+    box-shadow: 0 0 5px red;   /* brilho vermelho em volta */
 }
 
+/* opções do radio e checkbox lado a lado */
 .opcoes label { display: inline-block; margin-right: 15px; }
 
-/* a prévia da foto enviada, redonda */
+/* prévia da foto enviada, redonda */
 .previa { width: 120px; height: 120px; margin-top: 10px; object-fit: cover; border-radius: 50%; }
 
-/* ===== RODAPÉ ===== */
 .rodape {
     display: flex;
-    justify-content: space-between;   /* nome na esquerda, redes na direita */
+    justify-content: space-between;
     padding: 20px;
     background-color: #1E1E1E;
     color: white;
@@ -225,69 +192,53 @@ legend { font-weight: bold; }
 .rodape p { margin: 0; }
 .redes { display: flex; gap: 20px; margin: 0; padding: 0; list-style: none; }
 .redes a { color: white; }
-.redes a:hover { color: #FF8A8A; }   /* vermelho claro, para aparecer no fundo preto */
+.redes a:hover { color: #FF8A8A; }
 
-/* ===== PÁGINA SITES (lista de como fiz o site) ===== */
 .listNotOrder {
     font-size: 20px;
 }
 
-/* ::marker é a bolinha da lista; só aceita poucas coisas (tamanho, cor) */
 .listNotOrder li::marker {
-    font-size: 30px;   /* tamanho da bolinha */
+    font-size: 30px;
 }
 
-/* vídeo e iframe ocupam a largura toda e ficam no formato de tela (16:9) */
 .midia {
     width: 100%;
-    aspect-ratio: 16 / 9;    /* a altura se ajusta sozinha à largura */
-    border: none;            /* o iframe vem com borda, aqui eu tiro */
+    aspect-ratio: 16 / 9;
+    border: none;
     border-radius: 10px;
-    background-color: black;   /* fundo preto enquanto o vídeo carrega */
+    background-color: black;
 }
 
-
-/* ===== ANIMAÇÕES ===== */
-/* @keyframes cria a animação: from = como começa, to = como termina */
-
-/* o texto vem da esquerda: começa invisível e 50px para a esquerda */
 @keyframes entrar {
     from { opacity: 0; transform: translateX(-50px); }
     to   { opacity: 1; transform: translateX(0); }
 }
 
-/* a foto cresce: começa invisível e com metade do tamanho */
 @keyframes aparecer {
     from { opacity: 0; transform: scale(0.5); }
     to   { opacity: 1; transform: scale(1); }
 }
 
-
-/* ===== RESPONSIVIDADE ===== */
-/* @media só aplica o que está dentro quando a tela for pequena */
-
-/* ===== TABLET (tela até 900px) ===== */
+/* tablet */
 @media (max-width: 900px) {
-    .cartoes { grid-template-columns: 1fr 1fr; }   /* 2 colunas */
+    .cartoes { grid-template-columns: 1fr 1fr; }
 }
 
-/* ===== CELULAR (tela até 600px) ===== */
+/* celular */
 @media (max-width: 600px) {
-    /* títulos menores */
     h1 { font-size: 2.2rem; }
     h2 { font-size: 1.5rem; }
 
-    /* menu centralizado e quebrando linha se não couber */
     .menu {
         justify-content: center;
         flex-wrap: wrap;
-        gap: 10px 20px;      /* 10px entre linhas e 20px entre os links */
+        gap: 10px 20px;
     }
     .navegacao { padding: 15px 10px; }
 
-    /* foto em cima e texto embaixo */
     .inicio {
-        flex-direction: column-reverse;   /* coluna ao contrário: a foto, que vem depois no HTML, fica em cima */
+        flex-direction: column-reverse;   /* foto em cima do texto */
         text-align: center;
         min-height: auto;
         gap: 20px;
@@ -295,16 +246,13 @@ legend { font-weight: bold; }
     .sobre { flex-direction: column; }
     .foto { width: 200px; height: 200px; }
 
-    /* tudo em uma coluna só */
     .cartoes { grid-template-columns: 1fr; }
     .campos { grid-template-columns: 1fr; }
 
-    /* tabela menor para caber na tela */
     th, td { padding: 6px; font-size: 0.9rem; }
 
     .formulario, .resultado { padding: 15px; }
 
-    /* rodapé um embaixo do outro */
     .rodape {
         flex-direction: column;
         align-items: center;
