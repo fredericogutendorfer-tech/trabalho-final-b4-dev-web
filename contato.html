@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
+<!-- HEAD: igual ao do index.html (lá cada linha está explicada), só muda o title e a description -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +16,7 @@
 <body>
 
     <!-- CABEÇALHO: igual em todas as páginas -->
+    <!-- aqui o class="ativo" fica no Contato, porque é a página aberta -->
     <header class="topo">
         <nav class="navegacao">
             <ul class="menu">
@@ -21,6 +24,7 @@
                 <li><a href="curriculo.html">Currículo</a></li>
                 <li><a href="projetos.html">Projetos</a></li>
                 <li><a href="sobre.html">Sobre mim</a></li>
+                <li><a href="site.html">Sites</a></li>
                 <li><a href="contato.html" class="ativo">Contato</a></li>
             </ul>
         </nav>
@@ -29,6 +33,7 @@
     </header>
 
     <main>
+        <!-- TÍTULO DA PÁGINA -->
         <section>
             <h1>Vamos desenvolver o seu projeto?</h1>
             <p>Precisa de um site, sistema, aplicativo ou solução em SAP? Conte sua ideia no formulário e eu entro em contato pelo WhatsApp ou por e-mail.
@@ -36,34 +41,47 @@
             <p>Se preferir, me chame no <a href="https://www.linkedin.com/in/fredericogutendorfer" target="_blank" rel="noopener">LinkedIn</a>.</p>
         </section>
 
+        <!-- FORMULÁRIO -->
         <section>
+            <!-- form junta todos os campos; o id="formulario" é para o JavaScript saber quando a pessoa envia ou limpa -->
+            <!-- method="post" seria o jeito de mandar para um servidor, mas aqui quem trata o envio é o JavaScript -->
             <form class="formulario" id="formulario" method="post">
+                <!-- fieldset desenha uma caixa em volta de um grupo de campos; legend é o título da caixa -->
                 <fieldset>
                     <legend>Seus dados</legend>
+                    <!-- "campos" é um grid de 2 colunas no CSS -->
                     <div class="campos">
                         <div class="campo">
+                            <!-- o for do label tem que ser igual ao id do input: assim, clicar no texto já coloca o cursor no campo -->
                             <label for="nome">Nome</label>
+                            <!-- required = obrigatório; minlength/maxlength = mínimo e máximo de letras; placeholder = texto cinza de exemplo -->
                             <input type="text" id="nome" name="nome" required minlength="3" maxlength="80" placeholder="Seu nome completo">
                         </div>
                         <div class="campo">
                             <label for="email">E-mail</label>
+                            <!-- type="email" faz o navegador conferir se tem @ e domínio -->
                             <input type="email" id="email" name="email" required placeholder="nome@exemplo.com">
                         </div>
                         <div class="campo">
                             <label for="telefone">Telefone</label>
+                            <!-- type="tel" abre o teclado de números no celular; title é a dica que aparece ao passar o mouse -->
                             <input type="tel" id="telefone" name="telefone" required minlength="10" maxlength="20" title="Use só números, com o DDD" placeholder="(43) 99999-9999">
                         </div>
                         <div class="campo">
                             <label for="senha">Senha</label>
+                            <!-- type="password" esconde o que a pessoa digita com bolinhas -->
                             <input type="password" id="senha" name="senha" required minlength="6" placeholder="Mínimo de 6 caracteres">
                         </div>
                         <div class="campo">
                             <label for="nascimento">Data de nascimento</label>
+                            <!-- type="date" mostra um calendário para escolher a data -->
                             <input type="date" id="nascimento" name="nascimento" required>
                         </div>
                         <div class="campo">
                             <label for="curso">Curso (sua formação)</label>
+                            <!-- select é a caixa de escolher uma opção; cada opção é um option -->
                             <select id="curso" name="curso" required>
+                                <!-- essa primeira opção tem value vazio, então o required não deixa enviar com ela escolhida -->
                                 <option value="">Escolha um curso</option>
                                 <option>Engenharia de Software</option>
                                 <option>Ciência da Computação</option>
@@ -75,6 +93,7 @@
                             </select>
                         </div>
                         <!-- só aparece se escolher "Outro" no curso -->
+                        <!-- hidden esconde o elemento; o JavaScript tira o hidden quando a pessoa escolhe "Outro" -->
                         <div class="campo" id="campoOutroCurso" hidden>
                             <label for="outroCurso">Qual é a sua formação?</label>
                             <input type="text" id="outroCurso" name="outroCurso" maxlength="80" placeholder="Digite sua formação">
@@ -82,9 +101,11 @@
                     </div>
                 </fieldset>
 
+                <!-- RADIO: só dá para marcar UMA opção, porque todos têm o mesmo name="sexo" -->
                 <fieldset>
                     <legend>Sexo</legend>
                     <div class="opcoes">
+                        <!-- o input dentro do label faz clicar no texto marcar a opção; o required em um só já vale para o grupo todo -->
                         <label><input type="radio" name="sexo" value="Feminino" required> Feminino</label>
                         <label><input type="radio" name="sexo" value="Masculino"> Masculino</label>
                         <label><input type="radio" name="sexo" value="Outro"> Outro</label>
@@ -92,10 +113,12 @@
                     </div>
                 </fieldset>
 
+                <!-- CHECKBOX: dá para marcar VÁRIAS opções -->
                 <fieldset>
                     <legend>Interesses</legend>
                     <p>O que você quer desenvolver?</p>
                     <div class="opcoes">
+                        <!-- o value é o texto que o JavaScript pega quando a caixa está marcada -->
                         <label><input type="checkbox" name="interesses" value="Site"> Site</label>
                         <label><input type="checkbox" name="interesses" value="Sistema web"> Sistema web</label>
                         <label><input type="checkbox" name="interesses" value="Aplicativo"> Aplicativo</label>
@@ -108,35 +131,44 @@
                     <legend>Seu projeto</legend>
                     <div class="campo">
                         <label for="comentarios">Comentários: conte sua ideia</label>
+                        <!-- textarea é a caixa de texto grande; rows é a altura em linhas -->
                         <textarea id="comentarios" name="comentarios" rows="5" maxlength="300" required placeholder="Ex.: preciso de um site para a minha loja"></textarea>
+                        <!-- o JavaScript atualiza esse contador a cada letra digitada -->
                         <small id="contador">0 de 300 caracteres</small>
                     </div>
                     <div class="campo">
                         <label for="fotoEnviada">Upload de foto (logo, desenho ou referência)</label>
+                        <!-- type="file" abre a janela para escolher um arquivo; accept="image/*" deixa escolher só imagem -->
                         <input type="file" id="fotoEnviada" name="foto" accept="image/*">
+                        <!-- a prévia começa escondida e sem src; o JavaScript coloca a foto escolhida aqui -->
                         <img class="previa" id="previa" alt="Prévia da foto escolhida" hidden>
                     </div>
                 </fieldset>
 
+                <!-- BOTÕES -->
                 <div>
+                    <!-- type="submit" envia o formulário (só se todos os required estiverem preenchidos) -->
                     <button class="botao" type="submit">Pedir orçamento</button>
+                    <!-- type="reset" apaga todos os campos -->
                     <button class="botao botao-escuro" type="reset">Limpar</button>
                 </div>
                 <small>Trabalho de faculdade: a senha não é enviada nem guardada. Não use uma senha real.</small>
             </form>
 
             <!-- só aparece depois que a pessoa envia -->
+            <!-- começa com hidden; o JavaScript preenche os textos pelos ids e tira o hidden -->
             <div class="resultado" id="resultado" hidden>
                 <h2 id="mensagemNome">Obrigado!</h2>
                 <p id="mensagemCurso"></p>
                 <p id="mensagemInteresses"></p>
                 <p>Muito obrigado pelo seu interesse! entre em contato através do whatsapp.</p>
+                <!-- o JavaScript monta esse link com o assunto e o texto do e-mail já preenchidos -->
                 <a class="botao" id="linkEmail" href="mailto:fredericogutendorfer@gmail.com">Abrir e-mail</a>
             </div>
         </section>
     </main>
 
-    <!-- RODAPÉ: igual em todas as páginas -->
+    <!-- RODAPÉ: igual em todas as páginas (explicado no index.html) -->
     <footer class="rodape">
         <p>&copy; <span id="ano">2026</span> Frederico Gutendorfer</p>
         <ul class="redes">

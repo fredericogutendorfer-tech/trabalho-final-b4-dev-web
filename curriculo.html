@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
+<!-- HEAD: igual ao do index.html (lá cada linha está explicada), só muda o title e a description -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +16,7 @@
 <body>
 
     <!-- CABEÇALHO: igual em todas as páginas -->
+    <!-- aqui o class="ativo" fica no Currículo, porque é a página aberta -->
     <header class="topo">
         <nav class="navegacao">
             <ul class="menu">
@@ -21,6 +24,7 @@
                 <li><a href="curriculo.html" class="ativo">Currículo</a></li>
                 <li><a href="projetos.html">Projetos</a></li>
                 <li><a href="sobre.html">Sobre mim</a></li>
+                <li><a href="site.html">Sites</a></li>
                 <li><a href="contato.html">Contato</a></li>
             </ul>
         </nav>
@@ -29,18 +33,23 @@
     </header>
 
     <main>
+        <!-- TÍTULO DA PÁGINA -->
         <section>
             <h1>Currículo</h1>
             <p>O mesmo perfil que está no meu <a href="https://www.linkedin.com/in/fredericogutendorfer" target="_blank" rel="noopener">LinkedIn</a>.</p>
         </section>
 
+        <!-- EXPERIÊNCIA -->
         <section>
             <h2>Experiência</h2>
+            <!-- cada experiência é um article, porque faz sentido sozinha -->
             <article>
+                <!-- o span fica vazio aqui; o JavaScript escreve dentro dele quantos meses de estágio eu tenho -->
                 <p>Janeiro de 2026 até hoje (<span id="tempoEstagio"></span>)</p>
                 <div>
                     <h3>Estagiário de Desenvolvimento SAP ABAP / PI</h3>
                     <p>Londrina, Paraná</p>
+                    <!-- ul é lista não ordenada (com bolinha); cada item é um li -->
                     <ul>
                         <li>Desenvolvimento e manutenção de reports ALV, classes e function modules, com uso de BAPIs e CALL FUNCTION.</li>
                         <li>Desenvolvimento de interfaces no SAP PI/PO: Proxy, SOAP, RFC, REST e JDBC.</li>
@@ -52,6 +61,7 @@
             </article>
         </section>
 
+        <!-- FORMAÇÃO -->
         <section>
             <h2>Formação</h2>
             <article>
@@ -61,7 +71,7 @@
                     <p>UniFil - Centro Universitário Filadélfia</p>
                 </div>
             </article>
-             
+
             <article>
                 <p>Janeiro de 2023 a dezembro de 2025</p>
                 <div>
@@ -71,18 +81,24 @@
             </article>
         </section>
 
+        <!-- CERTIFICAÇÕES: em tabela, porque são dados com colunas (curso, instituição, horas) -->
         <section>
             <h2>Certificações</h2>
             <table>
+                <!-- thead é a parte de cima da tabela, com os títulos das colunas -->
                 <thead>
+                    <!-- tr é uma linha da tabela -->
                     <tr>
+                        <!-- th é uma célula de título (o CSS deixa com fundo preto) -->
                         <th>Curso</th>
                         <th>Instituição</th>
                         <th>Carga horária</th>
                     </tr>
                 </thead>
+                <!-- tbody é o corpo da tabela, com os dados -->
                 <tbody>
                     <tr>
+                        <!-- td é uma célula normal de dado -->
                         <td>ABAP for HANA</td>
                         <td>Moovi</td>
                         <td>24 horas</td>
@@ -111,14 +127,16 @@
             </table>
         </section>
 
+        <!-- COMPETÊNCIAS -->
         <section>
             <h2>Competências</h2>
             <!-- o JavaScript cria os <li> aqui dentro -->
+            <!-- a lista começa vazia; o script.js pega ela pelo id="listaCompetencias" e coloca um li para cada competência -->
             <ul class="competencias" id="listaCompetencias"></ul>
         </section>
     </main>
 
-    <!-- RODAPÉ: igual em todas as páginas -->
+    <!-- RODAPÉ: igual em todas as páginas (explicado no index.html) -->
     <footer class="rodape">
         <p>&copy; <span id="ano">2026</span> Frederico Gutendorfer</p>
         <ul class="redes">

@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
+<!-- HEAD: igual ao do index.html (lá cada linha está explicada), só muda o title e a description -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +16,7 @@
 <body>
 
     <!-- CABEÇALHO: igual em todas as páginas -->
+    <!-- aqui o class="ativo" fica no Sobre mim, porque é a página aberta -->
     <header class="topo">
         <nav class="navegacao">
             <ul class="menu">
@@ -21,6 +24,7 @@
                 <li><a href="curriculo.html">Currículo</a></li>
                 <li><a href="projetos.html">Projetos</a></li>
                 <li><a href="sobre.html" class="ativo">Sobre mim</a></li>
+                <li><a href="site.html">Sites</a></li>
                 <li><a href="contato.html">Contato</a></li>
             </ul>
         </nav>
@@ -29,21 +33,26 @@
     </header>
 
     <main>
+        <!-- TÍTULO DA PÁGINA -->
         <section>
             <h1>Sobre mim</h1>
         </section>
 
+        <!-- QUEM EU SOU: texto na esquerda e foto na direita (classe "sobre" usa flexbox no CSS) -->
         <section class="sobre">
             <div>
                 <h2>Quem eu sou</h2>
+                <!-- o JavaScript troca o "alguns meses" pelo número certo, achando pelo id="tempoEstagio" -->
                 <p>Sou estagiário de desenvolvimento SAP, com <span id="tempoEstagio">alguns meses</span> de experiência em ABAP e integrações SAP PI/PO.</p>
                 <p>No dia a dia, desenvolvo e mantenho reports ALV, classes, function modules e BAPIs, e construo interfaces entre sistemas no SAP PI/PO.</p>
                 <p>Estou no 2º semestre de Engenharia de Software na UniFil e sigo fazendo treinamentos em ABAP for HANA, SAP PI/PO, SAP Cloud Integration e GRC NF-e.</p>
                 <p>Quero crescer na área SAP em uma grande empresa, aprofundando o que sei de ABAP e integrações.</p>
             </div>
+            <!-- a mesma classe "foto" do index: redonda, com borda vermelha -->
             <img class="foto" src="ft_perfil.jpg" alt="Foto de Frederico Gutendorfer">
         </section>
 
+        <!-- CRUZ DE VALOR -->
         <section>
             <h2>Cruz de Valor Caio Viana Martins</h2>
             <p>Em abril de 2023, recebi da União dos Escoteiros do Brasil a Cruz de Valor Caio Viana Martins, uma condecoração por ato de bravura. O motivo foi o resgate de um colega que estava se afogando no mar.</p>
@@ -52,9 +61,11 @@
             <p>Levo esse aprendizado para a vida profissional. Quando aparece um problema difícil, procuro manter a calma sob pressão, assumir a minha responsabilidade e cuidar da equipe que está comigo.</p>
         </section>
 
+        <!-- MAIS SOBRE MIM: caixas que abrem e fecham -->
         <section>
             <h2>Mais sobre mim</h2>
             <!-- details abre e fecha sozinho, sem JavaScript -->
+            <!-- o summary é o título que fica sempre aparecendo; o resto só aparece quando clica nele -->
             <details>
                 <summary>Idiomas</summary>
                 <p>Português e inglês em nível intermediário.</p>
@@ -73,7 +84,7 @@
         </section>
     </main>
 
-    <!-- RODAPÉ: igual em todas as páginas -->
+    <!-- RODAPÉ: igual em todas as páginas (explicado no index.html) -->
     <footer class="rodape">
         <p>&copy; <span id="ano">2026</span> Frederico Gutendorfer</p>
         <ul class="redes">
